@@ -1,0 +1,584 @@
+/* ===================================
+   style.css - Casa Rural Cádiz
+   Sergio Ruiz Luengo
+   =================================== */
+
+/* ---- Variables de color y tipografía ---- */
+:root {
+  --verde: #3a6b35;
+  --verde-claro: #5a9a52;
+  --arena: #f5ede0;
+  --tierra: #c8a96e;
+  --texto: #2c2c2c;
+  --blanco: #ffffff;
+  --gris: #f9f6f1;
+  --sombra: rgba(0,0,0,0.12);
+  --radio: 12px;
+}
+
+/* ---- Reset básico ---- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Lato', sans-serif;
+  color: var(--texto);
+  background: var(--blanco);
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ---- Contenedor central ---- */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ---- Subtítulo de sección ---- */
+.section-sub {
+  color: #777;
+  margin-top: 8px;
+  margin-bottom: 40px;
+  font-size: 1rem;
+}
+
+section h2 {
+  font-size: 2rem;
+  color: var(--verde);
+  margin-bottom: 4px;
+}
+
+/* ==============================
+   NAVBAR
+   ============================== */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 40px;
+  background: rgba(255,255,255,0.95);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 12px var(--sombra);
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  color: var(--verde);
+  font-weight: 700;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links a {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--texto);
+  transition: color 0.2s;
+  letter-spacing: 0.03em;
+}
+
+.nav-links a:hover {
+  color: var(--verde);
+}
+
+.hamburger {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.6rem;
+  cursor: pointer;
+  color: var(--verde);
+}
+
+/* ==============================
+   HERO / CABECERA
+   ============================== */
+header {
+  padding-top: 70px; /* espacio para navbar fija */
+}
+
+.hero {
+  background:
+    linear-gradient(135deg, rgba(58,107,53,0.82) 0%, rgba(90,154,82,0.6) 100%),
+    url('https://images.unsplash.com/photo-1504701954957-2010ec3bcec1?w=1600&q=80') center/cover no-repeat;
+  min-height: 88vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.hero-content {
+  max-width: 720px;
+  color: var(--blanco);
+  animation: fadeUp 0.9s ease both;
+}
+
+.hero-sub {
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.85rem;
+  opacity: 0.85;
+  margin-bottom: 12px;
+}
+
+.hero-content h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.2;
+  margin-bottom: 20px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.hero-desc {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  margin-bottom: 36px;
+  max-width: 540px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ---- Botones generales ---- */
+.btn {
+  padding: 14px 32px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  display: inline-block;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+}
+
+.btn-primary {
+  background: var(--tierra);
+  color: var(--blanco);
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 2px solid var(--blanco);
+  color: var(--blanco);
+}
+
+/* ==============================
+   FOTO PRINCIPAL
+   ============================== */
+.foto-principal {
+  position: relative;
+  max-height: 500px;
+  overflow: hidden;
+}
+
+.foto-principal img {
+  width: 100%;
+  object-fit: cover;
+  max-height: 500px;
+  transition: transform 0.4s ease;
+}
+
+.foto-principal:hover img {
+  transform: scale(1.02);
+}
+
+.foto-overlay {
+  position: absolute;
+  bottom: 20px;
+  left: 30px;
+  background: rgba(255,255,255,0.85);
+  padding: 8px 18px;
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--verde);
+  backdrop-filter: blur(4px);
+}
+
+/* ==============================
+   CARACTERÍSTICAS
+   ============================== */
+.caracteristicas {
+  background: var(--gris);
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.grid-caracteristicas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 10px;
+}
+
+.card-caract {
+  background: var(--blanco);
+  border-radius: var(--radio);
+  padding: 36px 24px;
+  box-shadow: 0 4px 16px var(--sombra);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card-caract:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 28px rgba(0,0,0,0.14);
+}
+
+.card-caract .icono {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: 14px;
+}
+
+.card-caract h3 {
+  font-size: 1.1rem;
+  color: var(--verde);
+  margin-bottom: 8px;
+}
+
+.card-caract p {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+/* ==============================
+   MAPA
+   ============================== */
+.mapa-seccion {
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.mapa-wrapper {
+  border-radius: var(--radio);
+  overflow: hidden;
+  box-shadow: 0 6px 24px var(--sombra);
+  margin-top: 10px;
+}
+
+/* ==============================
+   GALERÍA
+   ============================== */
+.galeria {
+  background: var(--gris);
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.grid-galeria {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.foto-item {
+  position: relative;
+  border-radius: var(--radio);
+  overflow: hidden;
+  aspect-ratio: 4/3;
+  cursor: pointer;
+}
+
+.foto-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.foto-item:hover img {
+  transform: scale(1.07);
+}
+
+.foto-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(0,0,0,0.6));
+  color: var(--blanco);
+  padding: 16px 12px 10px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.foto-item:hover .foto-caption {
+  opacity: 1;
+}
+
+/* ==============================
+   RESEÑAS
+   ============================== */
+.resenas {
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.grid-resenas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 10px;
+}
+
+.card-resena {
+  background: var(--arena);
+  border-radius: var(--radio);
+  padding: 32px 24px;
+  text-align: left;
+  box-shadow: 0 4px 16px var(--sombra);
+  transition: transform 0.2s;
+}
+
+.card-resena:hover {
+  transform: translateY(-4px);
+}
+
+.estrellas {
+  color: #e8a800;
+  font-size: 1.2rem;
+  margin-bottom: 12px;
+}
+
+.card-resena p {
+  font-style: italic;
+  color: #555;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.autor {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--verde);
+  color: var(--blanco);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.autor strong {
+  display: block;
+  font-size: 0.95rem;
+}
+
+.autor span {
+  font-size: 0.8rem;
+  color: #888;
+}
+
+/* ==============================
+   CONTACTO
+   ============================== */
+.contacto {
+  background: var(--verde);
+  padding: 80px 20px;
+  text-align: center;
+  color: var(--blanco);
+}
+
+.contacto h2 {
+  color: var(--blanco);
+}
+
+.contacto .section-sub {
+  color: rgba(255,255,255,0.8);
+}
+
+.botones-contacto {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.btn-contacto {
+  background: var(--blanco);
+  color: var(--verde);
+  padding: 16px 36px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 1rem;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.btn-contacto:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.btn-whatsapp {
+  background: #25D366;
+  color: var(--blanco);
+  padding: 16px 36px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 1rem;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.btn-whatsapp:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* ==============================
+   FOOTER
+   ============================== */
+footer {
+  background: #1a1a1a;
+  color: rgba(255,255,255,0.7);
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  color: var(--tierra);
+}
+
+.footer-links {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.footer-links a {
+  color: rgba(255,255,255,0.6);
+  font-size: 0.85rem;
+  transition: color 0.2s;
+}
+
+.footer-links a:hover {
+  color: var(--tierra);
+}
+
+/* ==============================
+   ANIMACIÓN
+   ============================== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ==============================
+   RESPONSIVE - TABLET
+   ============================== */
+@media (max-width: 900px) {
+  .grid-caracteristicas,
+  .grid-galeria,
+  .grid-resenas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ==============================
+   RESPONSIVE - MÓVIL
+   ============================== */
+@media (max-width: 600px) {
+  .navbar {
+    padding: 14px 20px;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    gap: 14px;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    right: 0;
+    background: var(--blanco);
+    padding: 20px;
+    box-shadow: 0 4px 12px var(--sombra);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .hamburger {
+    display: block;
+  }
+
+  .hero {
+    min-height: 70vh;
+  }
+
+  .grid-caracteristicas,
+  .grid-galeria,
+  .grid-resenas {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-buttons,
+  .botones-contacto {
+    flex-direction: column;
+    align-items: center;
+  }
+}
